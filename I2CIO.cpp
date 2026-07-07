@@ -35,7 +35,6 @@
 extern "C"
 {
     #include<linux/i2c-dev.h>
-    #include <i2c/smbus.h>
 }
 
 #include "I2CIO.h"
@@ -133,7 +132,7 @@ int I2CIO::write ( uint8_t value )
       // Only write HIGH the values of the ports that have been initialised as
       // outputs updating the output shadow of the device
 	_shadow = ( value & ~(_dirMask) );
-	status=i2c_smbus_write_byte(_fd, _shadow);
+	status = (::write(_fd, &_shadow, 1) == 1) ? 0 : -1;
    }
    return ( (status == 0) );
 }
